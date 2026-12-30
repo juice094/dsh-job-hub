@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# build / test output
+coverage/
+test-results/
+
+# local environment / logs
+.env
+.env.*
+!.env.example
+*.log
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

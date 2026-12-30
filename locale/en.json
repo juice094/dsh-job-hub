@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Job Hub",
+    "description": "Local-first, human-in-the-loop job hub (code-review-style seven views): job matching and compare/rank, CUA read-only platform account status and private-message aggregation, resume repository browser linked to your handwritten source, four platform online-resume template libraries, local Ollama polish and user-only approvals. DRY_RUN by default; live browser actions stop before send/save.",
+    "detail": "docs/DETAIL.md"
+  }
+}

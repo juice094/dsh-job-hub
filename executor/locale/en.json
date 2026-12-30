@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Semi-auto Executor",
+    "description": "Job Hub component: serial low-frequency executor for user-approved browser assistance tasks. DRY_RUN by default, rate limit, daily quota, circuit breaker, emergency stop, and never clicks send."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Job Store & Audit",
+    "description": "Job Hub component: node:sqlite storage for job deduplication, task state machine, user-only approvals, audit trail and persisted safety state."
+  }
+}

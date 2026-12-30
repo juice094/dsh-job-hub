@@ -1,0 +1,79 @@
+# dsh-job-hub 单 bundle 四组件聚合（前端 UI 只在主行 ./client，子路径行纯 Host）：
+#   Row 1: job-hub-store     —— SQLite(node:sqlite) 岗位/去重/任务状态机/审计/kv 安全态
+#   Row 2: job-hub-collector —— 只读采集（RSS/Atom、JSON-LD 网页、手动/Mock 导入），绝不触发沟通/投递
+#   Row 3: job-hub-executor  —— 半自动执行器：全局 DRY_RUN、仅执行 user 批准任务、限速/日配额/熔断/急停、停在发送前
+#   Row 4: job-hub           —— 主行：聚合 Host 服务、同源守卫 HTTP API、Agent 工具（只能停不能批）、侧栏「求职」面板
+# 默认 dryRun: true；改为 false 才会触碰真实浏览器（默认 DSH 原生 CUA；WebBridge 仅历史后备），且仍不自动点最终发送按钮。
+- insert:
+    # 岗位库与审计存储
+    - id: job-hub-store
+      name: 'dsh-job-hub/store'
+      config:
+        dbPath: '' # 空则默认 ~/.dsh/storages/job-hub/jobs.db
+      disabled: false
+    # 只读采集器（未在面板保存过 sources 时采用下列包默认公开只读源；保存后以 kv_state 为准）
+    - id: job-hub-collector
+      name: 'dsh-job-hub/collector'
+      config:
+        timeoutMs: 15000
+        minIntervalMs: 60000
+        maxItemsPerRun: 100
+        # 国内平台监控默认走原生 CDP（独立隔离 Edge profile + 仅回环 9333 端口，自动拉起，不依赖 WebBridge）
+        monitorTransport: 'cdp'
+        cdpPort: 9333
+        cdpProfileDir: ''
+        webBridgeUrl: 'http://127.0.0.1:10086'
+        sources:
+          # 实测 2026-12-30：Remotive 免 key 公开接口忽略 category/limit 参数固定回最新 10 条，故只配单源防止多源重复。
+          # 国内平台岗位走下方 monitors（浏览器页面上下文只读采集，默认原生 CDP 隔离 Edge；WebBridge 仅历史后备），未点击采集前绝不自动请求。
+          - id: 'remotive-latest'
+            name: 'Remotive 最新公开职位（官方 JSON 单源）'
+            kind: 'json'
+            url: 'https://remotive.com/api/remote-jobs'
+            itemsKey: 'jobs'
+            platform: 'remotive'
+            enabled: true
+            minIntervalMs: 600000
+        monitors:
+          # 预置一个国内平台只读监控模板（前程无忧上海 Java，接口模式一次带 JD）；默认不会自动运行，需在隔离 Edge 内人工登录后手动触发（默认 CDP，无需 WebBridge）。
+          - id: 'job51-sh-java'
+            name: '前程无忧·上海·Java'
+            kind: 'job51'
+            keyword: 'Java'
+            city: '上海'
+            cityCode: '020000'
+            pages: 1
+            enabled: true
+      disabled: false
+    # 半自动执行器：默认 DRY_RUN=true，绝不在未经人工批准时执行
+    - id: job-hub-executor
+      name: 'dsh-job-hub/executor'
+      config:
+        dryRun: true
+        # 默认执行通道为 DSH 原生 CUA（人在回路、停在发送/保存前；WebBridge 仅历史后备）
+        transport: 'cua'
+        webBridgeUrl: 'http://127.0.0.1:10086'
+        minIntervalMs: 45000
+        jitterMs: 30000
+        dailyLimit: 10
+        failureThreshold: 3
+        screenshotDir: '' # 空则默认 ~/.dsh/storages/job-hub/screenshots
+        # 选择器来自已核验 Boss DOM 链路；chatInput 仅在可编辑的首次沟通弹窗内命中，预设招呼确认弹窗绝不点击。
+        platformSelectors:
+          boss:
+            openChatButton: 'a.btn-startchat'
+            chatInput: '.dialog-wrap.startchat-dialog textarea.input-area'
+      disabled: false
+    # 主行：聚合门面 + HTTP API + Agent 工具 + Web 面板
+    - id: job-hub
+      name: 'dsh-job-hub'
+      config:
+        profile:
+          candidateName: ''
+          selfIntro: ''
+          keywords: []
+          cities: []
+          salaryMinK: 0
+          excludeKeywords: ['招生顾问', '课程销售', '招生老师'] # 不含笼统「培训」，防把员工福利「专业培训」误杀归档
+          excludeCompanies: []
+      disabled: false

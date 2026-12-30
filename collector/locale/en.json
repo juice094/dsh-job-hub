@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Read-only Job Collectors",
+    "description": "Job Hub component: read-only RSS/Atom and JobPosting JSON-LD collectors, manual JSON import and mock fixtures; never initiates chats or applications."
+  }
+}

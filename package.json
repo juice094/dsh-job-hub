@@ -1,0 +1,90 @@
+{
+  "name": "dsh-job-hub",
+  "version": "0.2.2",
+  "description": "Local-first, human-in-the-loop job aggregation and semi-automatic assistant bundle for DSH",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "job-hub",
+    "job-search",
+    "local-first",
+    "human-in-the-loop"
+  ],
+  "homepage": "https://github.com/juice094/dsh-job-hub#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juice094/dsh-job-hub.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juice094/dsh-job-hub/issues"
+  },
+  "type": "module",
+  "icon": "./icon.svg",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./store": "./store/index.js",
+    "./collector": "./collector/index.js",
+    "./executor": "./executor/index.js",
+    "./lib/match": "./lib/match.js",
+    "./lib/cua-inbox": "./lib/cua-inbox.js",
+    "./lib/cua-delta": "./lib/cua-delta.js",
+    "./lib/cua-live-loop": "./lib/cua-live-loop.js",
+    "./lib/cua-tabs": "./lib/cua-tabs.js",
+    "./lib/resume-repo": "./lib/resume-repo.js",
+    "./lib/platform-templates": "./lib/platform-templates.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./store/locale/*.json": "./store/locale/*.json",
+    "./store/icon": "./store/icon.svg",
+    "./collector/locale/*.json": "./collector/locale/*.json",
+    "./collector/icon": "./collector/icon.svg",
+    "./executor/locale/*.json": "./executor/locale/*.json",
+    "./executor/icon": "./executor/icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "store",
+    "collector",
+    "executor",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "3.21.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test test/*.test.mjs && node scripts/build-client.mjs --check"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": ">=0.4.0-rc.1 <0.5.0"
+  },
+  "license": "MIT"
+}

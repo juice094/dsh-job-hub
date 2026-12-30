@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "只读岗位采集器",
+    "description": "求职聚合助手子组件：RSS/Atom 与网页 JSON-LD 只读采集、手动 JSON 导入与 Mock 数据生成；绝不触发立即沟通或投递。"
+  }
+}
